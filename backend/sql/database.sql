@@ -1,0 +1,17 @@
+-- Active: 1753396469543@@127.0.0.1@3306@teste_login
+
+
+DROP DATABASE IF EXISTS teste_login;
+CREATE DATABASE IF NOT EXISTS teste_login;
+
+USE teste_login;
+
+
+DROP TABLE IF EXISTS usuarios;
+CREATE TABLE IF NOT EXISTS usuarios (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	nome VARCHAR(64),
+	email VARCHAR(128) UNIQUE,
+	senha VARCHAR(250), -- Criptografado
+	deleted BOOL DEFAULT FALSE
+);
